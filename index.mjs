@@ -3,8 +3,8 @@ import { program, Option, InvalidArgumentError } from 'commander';
 import { resolve } from 'node:path';
 import { readFileSync } from 'fs';
 import YAML from 'yaml';
-import http from 'http';
-import https from 'https';
+import http from 'node:http';
+import https from 'node:https';
 import crypto from 'crypto';
 import { exec } from 'child_process';
 import sqlite3 from 'sqlite3';
@@ -145,12 +145,12 @@ function validateEmail(input) {
 // ----------------------------------------------------------------
 // BUG: Sensitive data logged (S2228 / S4792)
 // ----------------------------------------------------------------
+export { validateEmail };
+
 function loginUser(username, password) {
-  // Password written to application log
-  console.log(`Login attempt: user=${username} password=${password}`);
+  console.log(`Login attempt: user=${username}`);
   return hashPassword(password) === DB_PASSWORD;
 }
-
 // ----------------------------------------------------------------
 // BUG: Unhandled promise rejection / missing error handling (S4822)
 // ----------------------------------------------------------------
