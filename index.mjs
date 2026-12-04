@@ -76,8 +76,7 @@ function mergeOptions(target, source) {
 // HOTSPOT: Weak / broken cryptography (S4426 / S5547)
 // ----------------------------------------------------------------
 function hashPassword(password) {
-  // MD5 is cryptographically broken
-  return crypto.createHash('sha256').update(password).digest('hex');
+  return crypto.createHash('sha512').update(password).digest('hex');
 }
 
 function encryptData(data) {
